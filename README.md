@@ -6,7 +6,20 @@ Inkwell is a full-stack TypeScript application built with React on the frontend 
 
 ## Status
 
-**Phase 1 — Foundation (in progress)**: authentication, project structure, theme, routing. Note features land in Phase 2.
+**Phase 1 — Foundation (complete)**: authentication, project structure, theme, routing. Note features land in Phase 2.
+
+What works today:
+
+- JWT auth with refresh-token rotation (login, register, refresh, logout, me)
+- Per-route rate limiting on `/auth/login` and `/auth/register`
+- Health check with MongoDB connectivity probe
+- Violet shadcn theme with Geist Sans + Geist Mono, dark default
+- App shell with independent scroll regions for sidebar and main
+- Categorized sidebar (Workspace / Overview / Account)
+- Topbar with theme toggle and avatar dropdown
+- Protected routing with auth guard and persisted Zustand state
+- Backend: 11 Jest+supertest tests passing
+- Frontend: 3 Vitest+RTL tests passing, TypeScript strict, clean production build
 
 ## Stack
 
