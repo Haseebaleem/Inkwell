@@ -74,3 +74,27 @@ body,
   height: 100vh;
   overflow: hidden;
 }
+
+/* Rendered note Markdown */
+@layer components {
+  .markdown { @apply text-[15px] leading-7 break-words; }
+  .markdown > * + * { @apply mt-4; }
+  .markdown h1 { @apply text-2xl font-semibold tracking-tight mt-6; }
+  .markdown h2 { @apply text-xl font-semibold tracking-tight mt-6; }
+  .markdown h3 { @apply text-lg font-semibold mt-5; }
+  .markdown h1:first-child, .markdown h2:first-child, .markdown h3:first-child { @apply mt-0; }
+  .markdown a { @apply text-primary underline underline-offset-2; }
+  .markdown ul { @apply list-disc pl-6 space-y-1; }
+  .markdown ol { @apply list-decimal pl-6 space-y-1; }
+  .markdown li > input[type="checkbox"] { @apply mr-2 align-middle accent-primary; }
+  .markdown ul:has(> li > input[type="checkbox"]) { @apply list-none pl-1; }
+  .markdown blockquote { @apply border-l-2 border-primary/50 pl-4 text-muted-foreground italic; }
+  .markdown code { @apply rounded bg-muted px-1.5 py-0.5 font-mono text-[13px]; }
+  .markdown pre { @apply overflow-x-auto rounded-lg border bg-muted/60 p-4; }
+  .markdown pre code { @apply bg-transparent p-0; }
+  .markdown hr { @apply border-border; }
+  .markdown table { @apply block w-full overflow-x-auto border-collapse text-sm; }
+  .markdown th, .markdown td { @apply border px-3 py-1.5 text-left; }
+  .markdown th { @apply bg-muted font-medium; }
+  .markdown img { @apply max-w-full rounded-md; }
+}

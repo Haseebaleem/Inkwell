@@ -2,6 +2,7 @@ import express, { type Express, type Request, type Response } from "express";
 import cors from "cors";
 import helmet from "helmet";
 import authRoutes from "./routes/auth";
+import notesRoutes from "./routes/notes";
 import { errorHandler, notFoundHandler } from "./middleware/error";
 import { env } from "./config/env";
 import { dbStatus } from "./config/db";
@@ -24,6 +25,7 @@ export function createApp(): Express {
   });
 
   app.use("/api/auth", authRoutes);
+  app.use("/api/notes", notesRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

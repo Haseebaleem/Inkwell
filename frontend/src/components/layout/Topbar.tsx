@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
-import { LogOut, Moon, Sun, User } from "lucide-react";
+import { LogOut, Menu, Moon, Sun, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
@@ -18,9 +18,10 @@ import toast from "react-hot-toast";
 
 interface TopbarProps {
   className?: string;
+  onMenu?: () => void;
 }
 
-export function Topbar({ className }: TopbarProps) {
+export function Topbar({ className, onMenu }: TopbarProps) {
   const { theme, toggle } = useThemeStore();
   const navigate = useNavigate();
   const user = useAuthStore((s) => s.user);
@@ -50,12 +51,19 @@ export function Topbar({ className }: TopbarProps) {
     <header
       className={cn("flex h-14 items-center justify-between px-4 sm:px-6", className)}
     >
+      <div className="flex items-center gap-1">
+      {onMenu && (
+        <Button variant="ghost" size="icon" className="md:hidden" aria-label="Open menu" aria-controls="app-nav" onClick={onMenu}>
+          <Menu className="h-5 w-5" />
+        </Button>
+      )}
       <Link to="/dashboard" className="flex items-center gap-2">
         <span className="grid h-7 w-7 place-items-center rounded-md bg-primary text-primary-foreground text-sm font-semibold">
           I
         </span>
         <span className="font-semibold tracking-tight">Inkwell</span>
       </Link>
+      </div>
 
       <div className="flex items-center gap-2">
         <Button

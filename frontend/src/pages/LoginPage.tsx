@@ -21,7 +21,10 @@ const loginFormSchema = z.object({
 });
 type FormValues = z.infer<typeof loginFormSchema>;
 
-const DEMO_CREDENTIALS: { email: string; password: string } | null = null;
+const DEMO_CREDENTIALS: { email: string; password: string } | null = {
+  email: "demo@inkwell.local",
+  password: "Demo12345",
+};
 
 export function LoginPage() {
   const navigate = useNavigate();
@@ -112,12 +115,9 @@ export function LoginPage() {
           <div className="mt-5 rounded-md border border-dashed border-border/60 p-3 text-xs text-muted-foreground">
             <div className="font-medium text-foreground mb-1">Demo credentials</div>
             <p>
-              Demo account will be available in Phase 2 after the seed script ships. For now,
-              create an account with{" "}
-              <Link to="/register" className="text-primary hover:underline">
-                Register
-              </Link>
-              .
+              Try Inkwell with sample notes: <span className="font-mono">demo@inkwell.local</span> /{" "}
+              <span className="font-mono">Demo12345</span>. It is a shared demo account, so other
+              visitors can see and change its notes.
             </p>
             {DEMO_CREDENTIALS && (
               <Button

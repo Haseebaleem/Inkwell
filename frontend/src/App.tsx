@@ -8,7 +8,9 @@ import { TopProgressBar } from "@/components/ui/top-progress-bar";
 import { LoginPage } from "@/pages/LoginPage";
 import { RegisterPage } from "@/pages/RegisterPage";
 import { DashboardPage } from "@/pages/DashboardPage";
-import { PlaceholderPage } from "@/pages/PlaceholderPage";
+import { NotesPage } from "@/pages/NotesPage";
+import { NoteEditorPage } from "@/pages/NoteEditorPage";
+import { TagsPage } from "@/pages/TagsPage";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -57,41 +59,12 @@ export function App() {
             }
           >
             <Route path="/dashboard" element={<DashboardPage />} />
-            <Route
-              path="/pinned"
-              element={<PlaceholderPage title="Pinned" description="Pinned notes show up here in Phase 2." />}
-            />
-            <Route
-              path="/starred"
-              element={<PlaceholderPage title="Starred" description="Starred notes show up here in Phase 2." />}
-            />
-            <Route
-              path="/archive"
-              element={<PlaceholderPage title="Archive" description="Archived notes show up here in Phase 2." />}
-            />
-            <Route
-              path="/trash"
-              element={<PlaceholderPage title="Trash" description="Soft-deleted notes show up here in Phase 2." />}
-            />
-            <Route
-              path="/insights"
-              element={
-                <PlaceholderPage
-                  title="Insights"
-                  description="A stats dashboard arrives in Phase 3."
-                />
-              }
-            />
-            <Route
-              path="/tags"
-              element={<PlaceholderPage title="Tags" description="Tag management lands in Phase 2." />}
-            />
-            <Route
-              path="/settings"
-              element={
-                <PlaceholderPage title="Settings" description="Settings UI arrives in a later phase." />
-              }
-            />
+            <Route path="/notes" element={<NotesPage view="all" />} />
+            <Route path="/notes/:id" element={<NoteEditorPage />} />
+            <Route path="/pinned" element={<NotesPage view="pinned" />} />
+            <Route path="/archive" element={<NotesPage view="archived" />} />
+            <Route path="/trash" element={<NotesPage view="trash" />} />
+            <Route path="/tags" element={<TagsPage />} />
           </Route>
 
           <Route path="/" element={<Navigate to="/dashboard" replace />} />

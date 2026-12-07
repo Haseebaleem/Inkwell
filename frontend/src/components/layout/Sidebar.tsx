@@ -1,14 +1,5 @@
 import { NavLink } from "react-router-dom";
-import {
-  Archive,
-  BarChart3,
-  FileText,
-  Pin,
-  Settings,
-  Star,
-  Tag,
-  Trash2,
-} from "lucide-react";
+import { Archive, FileText, LayoutDashboard, Pin, Tag, Trash2 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -27,29 +18,24 @@ const sections: NavSection[] = [
   {
     heading: "Workspace",
     items: [
-      { to: "/dashboard", label: "All Notes", icon: FileText },
+      { to: "/dashboard", label: "Overview", icon: LayoutDashboard },
+      { to: "/notes", label: "All Notes", icon: FileText },
       { to: "/pinned", label: "Pinned", icon: Pin },
-      { to: "/starred", label: "Starred", icon: Star },
-      { to: "/archive", label: "Archive", icon: Archive },
-      { to: "/trash", label: "Trash", icon: Trash2 },
-    ],
-  },
-  {
-    heading: "Overview",
-    items: [
-      { to: "/insights", label: "Insights", icon: BarChart3 },
       { to: "/tags", label: "Tags", icon: Tag },
     ],
   },
   {
-    heading: "Account",
-    items: [{ to: "/settings", label: "Settings", icon: Settings }],
+    heading: "Library",
+    items: [
+      { to: "/archive", label: "Archive", icon: Archive },
+      { to: "/trash", label: "Trash", icon: Trash2 },
+    ],
   },
 ];
 
-export function Sidebar() {
+export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   return (
-    <nav className="py-4 px-3 flex flex-col gap-6">
+    <nav className="py-4 px-3 flex flex-col gap-6" onClick={onNavigate}>
       {sections.map((section) => (
         <div key={section.heading} className="flex flex-col gap-1">
           <h3 className="px-3 mb-1 text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
